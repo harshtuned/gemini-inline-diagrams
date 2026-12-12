@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini Inline Diagrams",
+  "version": "1.0.0",
+  "description": "Draws SVG diagrams that Gemini writes as code right inside the chat, instead of showing the code.",
+  "content_scripts": [
+    {
+      "matches": ["https://gemini.google.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["render.html", "render.js"],
+      "matches": ["https://gemini.google.com/*"]
+    }
+  ],
+  "sandbox": {
+    "pages": ["render.html"]
+  },
+  "content_security_policy": {
+    "sandbox": "sandbox allow-scripts; default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'"
+  }
+}
